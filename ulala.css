@@ -1,0 +1,469 @@
+/* Reset & Font */
+* { box-sizing: border-box; }
+
+body {
+    margin: 0; padding: 0;
+    font-family: 'VT323', monospace;
+    height: 100vh;
+    display: flex; justify-content: center; align-items: center;
+    background-color: #79caff; 
+    overflow: hidden;
+    position: relative;
+    user-select: none;
+}
+
+/* Cảnh vật nền */
+.ground {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 120px; /* chiều cao phần đất */
+    background: #3c9f2f; /* lớp cỏ */
+    image-rendering: pixelated;
+    z-index: 1;
+}
+
+/* lớp đất nâu bên dưới */
+.ground::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background: #8B5A2B;
+}
+
+
+
+
+.clouds {
+    position: absolute; top: 10%; left: -150px;
+    width: 120px; height: 40px; background: #fff;
+    box-shadow: 40px 0 0 0 #fff, 20px -20px 0 0 #fff, 60px -20px 0 0 #fff;
+    animation: drift 25s linear infinite; opacity: 0.9;
+}
+@keyframes drift { from { left: -150px; } to { left: 100%; } }
+
+/* Card chính */
+/* --- Card chính đã sửa đổi --- */
+.card {
+    position: relative; z-index: 10;
+    background: #c6c6c6; /* Màu nền xám bên trong */
+    width: 90%; 
+    max-width: 500px;
+    
+    /* THAY ĐỔI LỚN Ở ĐÂY: Viền dày và bo góc */
+    border: 20px solid #5c3a21; /* Viền màu gỗ dày 20px */
+    border-radius: 30px; /* Bo góc */
+    
+    /* Tạo hiệu ứng nổi 3D cho cái khung */
+    box-shadow: 
+        inset 5px 5px rgba(255,255,255,0.3), /* Sáng góc trên trái */
+        inset -5px -5px rgba(0,0,0,0.5),    /* Tối góc dưới phải */
+        0 10px 20px rgba(0,0,0,0.3);        /* Bóng đổ xuống đất */
+        
+    image-rendering: pixelated;
+    display: flex;
+    flex-direction: column;
+    max-height: 85vh;
+    /* Quan trọng: để cái header bay ra ngoài được thì không được để overflow hidden */
+    overflow: visible; 
+}
+
+/* --- Header được nhấc lên đặt vào viền --- */
+.card-header {
+    position: absolute; /* Nhấc khỏi vị trí bình thường */
+    top: -35px; /* Kéo lên trên để nằm vào vùng viền 20px */
+    left: 50%; /* Canh giữa */
+    transform: translateX(-50%); /* Kỹ thuật canh giữa chuẩn */
+    
+    background: #5c3a21; /* Màu nền trùng màu viền card */
+    color: #fff;
+    padding: 8px 20px;
+    font-size: 1.3rem;
+    
+    border: 3px solid #3e2723; /* Viền đậm hơn cho cái nhãn */
+    border-radius: 15px; /* Bo góc cho cái nhãn */
+    text-transform: uppercase;
+    white-space: nowrap; /* Giữ chữ trên 1 dòng */
+    z-index: 11; /* Nổi lên trên cái card */
+    box-shadow: 0 5px 5px rgba(0,0,0,0.3);
+}
+
+.card-body { 
+    /* Tăng padding-top lên vì cái header không còn chiếm chỗ bên trong nữa */
+    padding: 35px 20px 20px 20px; 
+    text-align: left;
+    overflow-y: auto;
+    /* Bo góc trong cho khớp với khung ngoài */
+    border-radius: 0 0 15px 15px;
+}
+
+/* ... Các phần p, p strong, .buttons, button giữ nguyên như cũ ... */
+/* (Tui paste lại đoạn dưới để ông dễ copy nếu cần) */
+p {
+    color: #222; 
+    font-size: 1.35rem;
+    line-height: 1.4;
+    margin: 0 0 20px 0;
+    white-space: pre-line;
+}
+
+p strong {
+    color: #b71c1c; 
+    font-weight: normal;
+    text-decoration: underline;
+}
+/* Nút bấm */
+.buttons { display: flex; justify-content: center; gap: 15px; margin-top: 20px; padding-bottom: 10px; }
+button {
+    font-family: 'VT323', monospace; font-size: 1.5rem;
+    border: 3px solid #000; padding: 10px 20px;
+    cursor: pointer; 
+    box-shadow: inset 3px 3px rgba(255,255,255,0.5), inset -3px -3px rgba(0,0,0,0.3);
+    white-space: nowrap;
+}
+.yes { background-color: #3c8527; color: #fff; text-shadow: 2px 2px #000; }
+.no { background-color: #be2e2e; color: #fff; text-shadow: 2px 2px #000; }
+button:hover { filter: brightness(1.1); transform: scale(1.05); }
+/* Nút bấm */
+.buttons { 
+    display: flex; 
+    justify-content: center; 
+    gap: 15px; 
+    margin-top: 20px;
+    padding-bottom: 10px;
+}
+
+button {
+    font-family: 'VT323', monospace; font-size: 1.5rem;
+    border: 3px solid #000; padding: 10px 20px;
+    cursor: pointer; 
+    box-shadow: inset 3px 3px rgba(255,255,255,0.5), inset -3px -3px rgba(0,0,0,0.3);
+    transition: transform 0.1s;
+    white-space: nowrap;
+}
+
+.yes { background-color: #3c8527; color: #fff; text-shadow: 2px 2px #000; }
+.no { background-color: #be2e2e; color: #fff; text-shadow: 2px 2px #000; }
+
+button:hover { filter: brightness(1.1); transform: scale(1.05); }
+
+/* Tim bay */
+.hearts::before, .hearts::after {
+    content: "❤️"; position: absolute; font-size: 25px;
+    animation: float 6s infinite linear; z-index: 5;
+}
+.hearts::before { left: 10%; animation-delay: 0s; }
+.hearts::after { left: 85%; animation-delay: 3s; }
+@keyframes float { 0% { top: 100%; opacity: 0; } 50% { opacity: 1; } 100% { top: -10%; opacity: 0; } }
+/* --- CÂY MINECRAFT (UPGRADE) --- */
+.tree {
+    position: fixed;
+    bottom: 120px; /* Canh trên mặt đất */
+    left: 80px;    /* Dời qua trái xíu cho đỡ vướng nhà */
+    z-index: 4;    /* Nổi hơn cái nhà (z-index 3) một chút hoặc bằng */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-origin: bottom center;
+    transform: scale(1.3); /* Phóng to cây lên 1.3 lần cho hoành tráng */
+}
+
+/* 1. THÂN CÂY (Oak Log) */
+.trunk {
+    width: 40px;
+    height: 100px;
+    background-color: #6d4c41; /* Màu gỗ nâu đậm */
+    
+    /* Tạo vân gỗ dọc pixel */
+    background-image: 
+        linear-gradient(90deg, 
+            rgba(0,0,0,0.2) 10%, 
+            transparent 10%, transparent 20%, 
+            rgba(0,0,0,0.1) 20%, rgba(0,0,0,0.1) 50%,
+            transparent 50%, transparent 80%,
+            rgba(0,0,0,0.3) 80%);
+            
+    border: 4px solid #3e2723; /* Viền đậm */
+    position: relative;
+    z-index: 1;
+}
+
+/* 2. TÁN LÁ (Oak Leaves) */
+.foliage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: -10px; /* Chồng lên thân cây một chút */
+    z-index: 2;
+}
+
+/* Định dạng chung cho các lớp lá */
+.layer-1, .layer-2, .layer-3 {
+    background-color: #2ecc40; /* Màu lá xanh tươi */
+    /* Tạo texture chấm chấm cho lá (Pixel noise) */
+    background-image: 
+        linear-gradient(45deg, rgba(255,255,255,0.1) 25%, transparent 25%, transparent 75%, rgba(255,255,255,0.1) 75%),
+        linear-gradient(45deg, rgba(255,255,255,0.1) 25%, transparent 25%, transparent 75%, rgba(255,255,255,0.1) 75%);
+    background-size: 10px 10px;
+    background-position: 0 0, 5px 5px;
+    
+    border: 4px solid #1e824c; /* Viền lá đậm */
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.2); /* Bóng đổ khối */
+}
+
+/* Lớp trên cùng (Nhỏ nhất) */
+.layer-1 {
+    width: 80px;
+    height: 40px;
+    margin-bottom: -4px; /* Dính liền lớp dưới */
+}
+
+/* Lớp giữa (Vừa) */
+.layer-2 {
+    width: 140px;
+    height: 50px;
+    margin-bottom: -4px;
+    position: relative;
+}
+
+/* Lớp dưới cùng (To nhất) */
+.layer-3 {
+    width: 180px;
+    height: 60px;
+    position: relative;
+}
+
+/* 3. QUẢ TÁO (Apple) */
+.apple {
+    width: 12px;
+    height: 12px;
+    background-color: #ff0000; /* Màu đỏ */
+    border: 2px solid #900; /* Viền đỏ đậm */
+    position: absolute;
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+}
+
+/* Cuống táo */
+.apple::after {
+    content: '';
+    position: absolute;
+    top: -4px; left: 3px;
+    width: 2px; height: 4px;
+    background: #3e2723;
+}
+
+/* Vị trí các quả táo */
+.pos-1 { top: 20px; right: 20px; } /* Táo ở lớp 2 */
+.pos-2 { top: 30px; left: 30px; }  /* Táo ở lớp 3 trái */
+.pos-3 { bottom: 10px; right: 40px; } /* Táo ở lớp 3 phải */
+
+/* Responsive: Thu nhỏ cây trên điện thoại */
+@media (max-width: 768px) {
+    .tree {
+        transform: scale(0.8);
+        left: -20px;
+        bottom: 110px;
+    }
+}
+.house {
+  position: fixed;
+  bottom: 120px;
+  right: 100px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 240px;
+}
+
+.roof-structure {
+  position: relative;
+  width: 260px;
+  height: 80px;
+}
+
+.roof-main {
+  width: 100%;
+  height: 100%;
+  background: #5c3a21; /* Dark Wood */
+  clip-path: polygon(0% 100%, 5% 80%, 10% 60%, 15% 40%, 20% 20%, 25% 0%, 75% 0%, 80% 20%, 85% 40%, 90% 60%, 95% 80%, 100% 100%);
+}
+
+.dormer {
+  position: absolute;
+  top: 20px;
+  width: 30px;
+  height: 20px;
+  background: #5c3a21;
+}
+.dormer.left { left: 40px; }
+.dormer.right { right: 40px; }
+
+.house-body {
+  display: flex;
+  width: 240px;
+  height: 100px;
+}
+
+.wall-section {
+  height: 100%;
+}
+
+.wall-section.left, .wall-section.right {
+  width: 80px;
+  background: #7f8c8d; /* Grey Stone */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  border-left: 4px solid #4a2e18; /* Dark Wood Pillars */
+  border-right: 4px solid #4a2e18;
+}
+
+.wall-section.center {
+  width: 80px;
+  background: #8b5a2b; /* Wood Planks */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.window {
+  background: #ecf0f1; /* White Glass */
+  border: 2px solid #bdc3c7;
+}
+.window.large { width: 50px; height: 40px; margin-bottom: 10px; }
+.window.small { width: 20px; height: 20px; margin-bottom: 5px; }
+
+.door {
+  width: 30px;
+  height: 50px;
+  background: #6d4c41; /* Door Wood */
+  border: 2px solid #4a2e18;
+}
+
+.planter {
+  width: 70px;
+  height: 15px;
+  background: #8b5a2b; /* Wood */
+  margin-bottom: 5px;
+  position: relative;
+}
+.planter::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 5px;
+  width: 60px;
+  height: 10px;
+  background: #c0392b; /* Red Flowers */
+}
+
+.foundation {
+  width: 260px;
+  height: 20px;
+  background: #95a5a6; /* Cobblestone */
+}
+.sun {
+    position: fixed;
+    top: 60px;
+    right: 120px;
+    width: 160px;
+    height: 160px;
+    z-index: 0;
+    background: #f7e79e;
+    image-rendering: pixelated;
+    box-shadow:
+    0 -48px 0 0 #f4c542,
+    0 48px 0 0 #f4c542,
+    -48px 0 0 0 #f4c542,
+    48px 0 0 0 #f4c542,
+    -32px -32px 0 0 #f4c542,
+    32px -32px 0 0 #f4c542,
+    -32px 32px 0 0 #f4c542,
+    32px 32px 0 0 #f4c542,
+    0 -32px 0 0 #ffd966,
+    0 32px 0 0 #ffd966,
+    -32px 0 0 0 #ffd966,
+    32px 0 0 0 #ffd966,
+    -16px -16px 0 0 #ffd966,
+    16px -16px 0 0 #ffd966,
+    -16px 16px 0 0 #ffd966,
+    16px 16px 0 0 #ffd966;
+}
+
+.think-btn {
+    position: fixed; /* Ghim lên góc màn hình */
+    top: 20px;
+    left: 20px;
+    z-index: 100; /* Nổi lên trên tất cả cảnh vật */
+    
+    font-family: 'VT323', monospace;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #333;
+    
+    background-color: #fff; /* Nền trắng nổi bật trên trời xanh */
+    border: 3px solid #000;
+    border-radius: 8px; /* Bo nhẹ cho mềm mại */
+    padding: 8px 15px;
+    
+    cursor: pointer;
+    box-shadow: 4px 4px 0px rgba(0,0,0,0.2); /* Bóng đổ pixel cứng */
+    transition: all 0.1s;
+}
+
+.think-btn:hover {
+    transform: scale(1.05);
+    background-color: #f0f0f0;
+}
+
+.think-btn:active {
+    transform: translate(2px, 2px); /* Hiệu ứng lún xuống khi bấm */
+    box-shadow: 2px 2px 0px rgba(0,0,0,0.2);
+}
+
+.back-btn {
+    display: block;
+    width: 100%;
+    margin-top: 25px;
+    
+    font-family: 'VT323', monospace;
+    font-size: 1.4rem;
+    text-transform: uppercase;
+    
+    /* Màu nâu gỗ cho đồng bộ với cái Header của Card */
+    background-color: #5c3a21; 
+    color: #fff;
+    
+    border: 3px solid #3e2723;
+    border-radius: 10px;
+    padding: 12px;
+    
+    cursor: pointer;
+    box-shadow: inset 3px 3px rgba(255,255,255,0.2), 
+                inset -3px -3px rgba(0,0,0,0.4);
+    transition: filter 0.2s;
+}
+
+.back-btn:hover {
+    filter: brightness(1.2); 
+}
+.scroll-content {
+    text-align: justify; 
+    padding-right: 5px; 
+}
+@media (max-width: 600px) {
+    .think-btn {
+        font-size: 1rem;
+        padding: 5px 10px;
+        top: 10px;
+        left: 10px;
+    }
+}
